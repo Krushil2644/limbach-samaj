@@ -1,4 +1,5 @@
 import { useMemo, useState, useEffect, useRef } from "react";
+import { useSearchParams } from "react-router-dom";
 import SEOHead from "@/components/SEOHead";
 import Hero from "@/components/Hero";
 import { AlbumGrid } from "@/components/AlbumGrid";
@@ -72,6 +73,7 @@ export default function Gallery() {
   const [imageError, setImageError] = useState<string | null>(null);
 
   const [loadingAlbums, setLoadingAlbums] = useState(true);
+  const [searchParams, setSearchParams] = useSearchParams();
 
   // Cache for album images to avoid refetching
   const imageCache = useRef<Map<string, CachedAlbumData>>(new Map());
@@ -96,6 +98,20 @@ export default function Gallery() {
 
     fetchAlbums();
   }, []);
+
+  // Deep link: /gallery?album=picnic-2026 opens that album once albums load.
+  useEffect(() => {
+    if (loadingAlbums) return;
+    const id = searchParams.get('album');
+    const album = id ? albums.find((a) => a.id === id) : undefined;
+    if (album) setSelectedAlbum(album);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loadingAlbums]);
+
+  const closeAlbum = () => {
+    setSelectedAlbum(null);
+    if (searchParams.has('album')) setSearchParams({}, { replace: true });
+  };
 
   useEffect(() => {
     if (selectedAlbum) {
@@ -221,7 +237,7 @@ export default function Gallery() {
         albumImages={albumImages}
         loadingImages={loadingImages}
         imageError={imageError}
-        onClose={() => setSelectedAlbum(null)}
+        onClose={closeAlbum}
       />
     </>
   );

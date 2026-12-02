@@ -4,6 +4,7 @@ import {
   ArrowRight,
   CalendarDays,
   Clock,
+  Images,
   MapPin,
   Ticket,
   Users,
@@ -227,6 +228,19 @@ export default function EventPage() {
                   <p className="measure mt-4 text-lg leading-relaxed text-muted-foreground">
                     {event.closing.body}
                   </p>
+                </div>
+              )}
+
+              {event.galleryAlbum && (
+                <div className="mt-10 border-t border-border pt-8">
+                  <Link
+                    to={`/gallery?album=${event.galleryAlbum}`}
+                    className="press group inline-flex min-h-[3rem] items-center gap-2 rounded-xl bg-primary px-6 text-base font-semibold text-primary-foreground transition-colors duration-200 hover:bg-primary/92 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  >
+                    <Images className="h-4 w-4" aria-hidden />
+                    See the photos
+                    <ArrowRight className="nudge h-4 w-4" aria-hidden />
+                  </Link>
                 </div>
               )}
 

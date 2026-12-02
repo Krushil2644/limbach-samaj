@@ -19,6 +19,8 @@ export type EventRecord = {
   /** Sign-off shown at the end of the event page. */
   closing?: { heading: string; body: string };
   youtubeUrl?: string;
+  /** Cloudinary gallery album id (folder name); adds a "See the photos" link. */
+  galleryAlbum?: string;
   /** Self-hosted clip (H.264 MP4 in /public) shown inline with a poster frame. */
   videoSrc?: string;
   videoPoster?: string;
